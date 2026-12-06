@@ -1,3 +1,4 @@
+
 # Dependencies
 node_modules
 
@@ -5,9 +6,10 @@ node_modules
 dist
 dist-ssr
 
-# Environment
+# Environment files (keep credentials private)
 .env
-.env.local
+.env.*
+!.env.example
 
 # Logs
 *.log
@@ -25,7 +27,6 @@ npm-debug.log*
 *.njsproj
 *.sln
 *.sw?
-*.local
 
 # Misc
 .cache
