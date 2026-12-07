@@ -13,7 +13,8 @@
     "seed:users": "node server/seedUsers.js",
     "seed:data": "node server/seedData.js",
     "seed:orders": "node server/seedOrders.js",
-    "seed:all": "node server/seedUsers.js && node server/seedData.js && node server/seedOrders.js"
+    "seed:all": "node server/seedUsers.js && node server/seedData.js && node server/seedOrders.js",
+    "create:admin": "node server/createAdmin.js"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.3",

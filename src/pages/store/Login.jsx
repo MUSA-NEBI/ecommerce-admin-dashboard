@@ -306,43 +306,7 @@ const Login = () => {
           text-decoration: underline;
         }
 
-        .demo-credentials {
-          margin-top: 1.5rem;
-          padding: 1rem;
-          background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
-          border-radius: 12px;
-          border: 2px solid #e9d5ff;
-        }
 
-        .demo-title {
-          font-size: 0.9rem;
-          font-weight: 700;
-          color: #7c3aed;
-          margin-bottom: 0.5rem;
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-        }
-
-        .demo-pulse {
-          width: 8px;
-          height: 8px;
-          background-color: #8b5cf6;
-          border-radius: 50%;
-          animation: demoPulse 2s ease-in-out infinite;
-        }
-
-        @keyframes demoPulse {
-          0%, 100% { opacity: 1; transform: scale(1); }
-          50% { opacity: 0.5; transform: scale(1.2); }
-        }
-
-        .demo-item {
-          font-size: 0.85rem;
-          color: #6b21a8;
-          font-weight: 500;
-          margin-bottom: 0.25rem;
-        }
 
         .invalid-feedback {
           display: block;
@@ -468,16 +432,6 @@ const Login = () => {
                 Register
               </Link>
             </span>
-          </div>
-
-          {/* Demo Credentials */}
-          <div className="demo-credentials">
-            <div className="demo-title">
-              <span className="demo-pulse"></span>
-              Demo Credentials
-            </div>
-            <div className="demo-item">👨‍💼 Admin: admin@shop.com / admin123</div>
-            <div className="demo-item">👤 Customer: customer@shop.com / customer123</div>
           </div>
         </div>
       </div>
