@@ -1,11 +1,9 @@
-import axios from 'axios';
-
-const API_URL = 'http://localhost:5000/api/auth';
+import api from './api';
 
 // Get token from localStorage
 const getToken = () => localStorage.getItem('token');
 
-// Set auth header
+// Set auth header (kept for backward compatibility, but api.js handles this via interceptor)
 const getAuthHeader = () => {
   const token = getToken();
   return token ? { Authorization: `Bearer ${token}` } : {};
@@ -13,7 +11,7 @@ const getAuthHeader = () => {
 
 // Register user
 const register = async (userData) => {
-  const response = await axios.post(`${API_URL}/register`, userData);
+  const response = await api.post('/auth/register', userData);
   if (response.data.token) {
     localStorage.setItem('token', response.data.token);
     localStorage.setItem('user', JSON.stringify(response.data.data));
@@ -23,7 +21,7 @@ const register = async (userData) => {
 
 // Login user
 const login = async (credentials) => {
-  const response = await axios.post(`${API_URL}/login`, credentials);
+  const response = await api.post('/auth/login', credentials);
   if (response.data.token) {
     localStorage.setItem('token', response.data.token);
     localStorage.setItem('user', JSON.stringify(response.data.data));
@@ -56,9 +54,7 @@ const isAdmin = () => {
 
 // Get user profile from server
 const getMe = async () => {
-  const response = await axios.get(`${API_URL}/me`, {
-    headers: getAuthHeader()
-  });
+  const response = await api.get('/auth/me');
   return response.data;
 };
 
